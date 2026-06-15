@@ -154,7 +154,15 @@ public enum Key{
 	/**
 	 * The folder to store the LMDB database
 	 */
-	OLAF_LMDB_FOLDER("~/.panako/dbs/olaf_db"), 
+	OLAF_LMDB_FOLDER("~/.panako/dbs/olaf_db"),
+	/**
+	 * The maximum size, in bytes, of the LMDB memory map for the OLAF store.
+	 * LMDB pre-sizes the data file to this value. On platforms or filesystems
+	 * without sparse-file support (e.g. some Windows/NTFS setups) a very large
+	 * map causes mdb_env_open to fail (EINPROGRESS), so this is configurable.
+	 * Default is 16 GiB (17179869184 bytes).
+	 */
+	OLAF_LMDB_MAP_SIZE("17179869184"),
 	/**
 	 * File cache directory for bulk import
 	 */
@@ -420,6 +428,12 @@ public enum Key{
 	 * Folder to store the lmdb databese
 	 */
 	PANAKO_LMDB_FOLDER("~/.panako/dbs/panako_db"),
+	/**
+	 * The maximum size, in bytes, of the LMDB memory map for the Panako store.
+	 * See OLAF_LMDB_MAP_SIZE: a very large map fails to open on filesystems
+	 * without sparse-file support. Default is 16 GiB (17179869184 bytes).
+	 */
+	PANAKO_LMDB_MAP_SIZE("17179869184"),
 	/**
 	 * Folder to store the cached fingerprints
 	 */

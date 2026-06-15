@@ -113,8 +113,12 @@ public class PanakoStorageKV implements PanakoStorage{
 			throw new RuntimeException("Could not create LMDB folder: " + folder);
 		}
 		
+		// LMDB pre-sizes the data file to the map size; a very large map fails
+		// to open on filesystems without sparse-file support. See OLAF_LMDB_MAP_SIZE.
+		long mapSize = Long.parseLong(Config.get(Key.PANAKO_LMDB_MAP_SIZE));
+
 		env =  org.lmdbjava.Env.create()
-        .setMapSize(1024l * 1024l * 1024l * 1024l)//1 TB max!
+        .setMapSize(mapSize)
         .setMaxDbs(2)
         .setMaxReaders(Application.availableProcessors())
         .open(new File(folder));

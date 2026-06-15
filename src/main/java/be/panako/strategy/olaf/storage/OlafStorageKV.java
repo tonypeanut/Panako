@@ -115,8 +115,13 @@ public class OlafStorageKV implements OlafStorage {
 		}
 
 		
+		// LMDB pre-sizes the data file to the map size. On filesystems without
+		// sparse-file support (e.g. some Windows/NTFS setups) a very large map
+		// makes mdb_env_open fail with EINPROGRESS, so the size is configurable.
+		long mapSize = Long.parseLong(Config.get(Key.OLAF_LMDB_MAP_SIZE));
+
 		env =  org.lmdbjava.Env.create()
-        .setMapSize(1024L * 1024L * 1024L * 1024L)//1 TB max!
+        .setMapSize(mapSize)
         .setMaxDbs(2)
         .setMaxReaders(Application.availableProcessors())
         .open(new File(folder));
